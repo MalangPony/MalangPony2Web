@@ -18,7 +18,7 @@ subprocess.run(["mkdir",DIR_DEST],check=True)
 
 jdat=[]
 images=list(os.listdir(DIR_ORIG))
-images.sort()
+images.sort(key=lambda x:str({"_":1,"D":3,"S":2}.get(x[0],ord(x[0])))+x)
 
 for filename in images:
 	purename,ext=os.path.splitext(filename)
@@ -26,7 +26,7 @@ for filename in images:
 	fp_dest=os.path.join(DIR_DEST,purename+"_THUMB.jpg")
 	
 
-	args=["magick",fp_orig,"-resize","640x480","-quality","80",fp_dest]
+	args=["magick",fp_orig,"-resize","480x320","-quality","80",fp_dest]
 	print(">"+" ".join(args))
 	subprocess.run(args,check=True)
 	

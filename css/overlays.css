@@ -321,6 +321,8 @@
   max-width: calc(100vw - 32px);
   min-height: 30svh;
   min-width: 30vw;
+  object-fit:contain;
+  background: #00000080;
 }
 
 

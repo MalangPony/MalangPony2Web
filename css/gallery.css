@@ -17,9 +17,11 @@
 	/*width: calc(var(--pages-actual-width) / round(calc(var(--pages-actual-width) / 80px)));*/
 	/*width:  calc(var(--pages-actual-width) / 3);*/
 	/*width: calc( (100% - ((var(--gg-columns)-1) * 8px)) / var(--gg-columns) );*/
-	width: calc( 100% / var(--gg-columns) - ( var(--gg-gap) * ( var(--gg-columns) - 1 ) / var(--gg-columns) ) - 1px );
+	width: calc( 100% / var(--gg-columns) - ( var(--gg-gap) * ( var(--gg-columns) - 1 ) / var(--gg-columns) ) - 3px );
 	aspect-ratio: 1.5;
 	border: 1px solid var(--color-text-auto);
+	object-fit:contain;
+	box-sizing: content-box;
 }
 
 /* Responsive Section */
