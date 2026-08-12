@@ -282,7 +282,14 @@
   justify-content:end;
   align-items:start;
 }
-
+#image-popup-prev-container{
+  justify-content:start;
+  align-items:end;
+}
+#image-popup-next-container{
+  justify-content:end;
+  align-items:end;
+}
 #image-popup-loading-indicator{
   padding:24px;
   background-color:#00000080;

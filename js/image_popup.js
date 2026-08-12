@@ -16,6 +16,14 @@ const download_btn = document.getElementById("image-popup-download-button");
 let download_svg=Utils.generate_svg_download("#FFFFFF");
 download_btn.appendChild(download_svg);
 
+const prev_btn = document.getElementById("image-popup-prev-button");
+let prev_svg=Utils.generate_svg_chevron_left("#FFFFFF");
+prev_btn.appendChild(prev_svg);
+
+const next_btn = document.getElementById("image-popup-next-button");
+let next_svg=Utils.generate_svg_chevron_right("#FFFFFF");
+next_btn.appendChild(next_svg);
+
 let anim=null;
 
 function popup_hide(e){
@@ -35,6 +43,10 @@ function popup_hide(e){
 	if (!Global.animated) anim.finish();
 	
 	L2D.mouse_event_enable();
+	
+	current_image_list=[];
+	current_index=0;
+
 	e.stopPropagation();
 	
 }
@@ -44,27 +56,64 @@ function load_done(){
 }
 
 export function popup_image(url,title=null,dl_link=null){
+	popup_images([{
+		"url":url,
+		"title":title,
+		"dl_link":dl_link
+	}],0);
+}
+
+let current_image_list=[];
+let current_index=0;
+function update_index(){
+	let idat=current_image_list[current_index];
 	
-	img.src="";
-	image_popup_dom.style.display="flex";
 	loading_indicator.style.display="block";
-	img.src=url;
+	img.src=idat.url;
 	
-	if (!dl_link) {
+	if (!idat.dl_link) {
 		download_anchor.href="";
 		download_btn.style.display="none";
 	}else {
-		download_anchor.href=dl_link;
+		download_anchor.href=idat.dl_link;
 		download_btn.style.display="block";
 	}
 	
-	if (!title) {
+	if (!idat.title) {
 		title_display.innerHTML="";
 		title_display.style.display="none";
 	}else {
-		title_display.innerHTML=title;
+		title_display.innerHTML=idat.title;
 		title_display.style.display="block";
 	}
+	
+	if (current_image_list.length==1){
+		prev_btn.style.display="none";
+		next_btn.style.display="none";
+	}else{
+		prev_btn.style.display="block";
+		next_btn.style.display="block";
+		if ((current_image_list.length-1)==current_index){
+			next_svg.style.opacity=0.4;
+		}else{
+			next_svg.style.opacity=1.0;
+		}
+		if (current_index==0){
+			prev_svg.style.opacity=0.4;
+		}else{
+			prev_svg.style.opacity=1.0;
+		}
+	}
+}
+
+export function popup_images(image_list,index){
+	img.src="";
+	image_popup_dom.style.display="flex";
+	
+	
+	current_image_list=image_list;
+	current_index=index;
+	update_index();
 	
 	if (anim != null) anim.finish();
 	
@@ -90,5 +139,23 @@ download_btn.addEventListener("click",(e)=>{
 	e.stopPropagation();
 });
 title_display.addEventListener("click",(e)=>{
+	e.stopPropagation();
+});
+prev_btn.addEventListener("click",(e)=>{
+	if (current_image_list){
+		if (current_index>0) {
+			current_index--;
+			update_index();
+		}
+	}
+	e.stopPropagation();
+});
+next_btn.addEventListener("click",(e)=>{
+	if (current_image_list){
+		if (current_index<(current_image_list.length-1)) {
+			current_index++;
+			update_index();
+		}
+	}
 	e.stopPropagation();
 });
