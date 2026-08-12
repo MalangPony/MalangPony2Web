@@ -683,6 +683,13 @@ let petting_accumulator=0.0;
 
 let last_petting_mouse_position=null;
 
+let mouse_event_is_enabled=true;
+export function mouse_event_enable(){
+	mouse_event_is_enabled=true;
+}
+export function mouse_event_disable(){
+	mouse_event_is_enabled=false;
+}
 
 function mouse_events_handler(e,was_click){
 	// In case we hit an early return, reset the cursor first.
@@ -692,6 +699,7 @@ function mouse_events_handler(e,was_click){
 	if (!PerformanceManager.check_feature_enabled(
 		PerformanceManager.Feature.HANMARI_L2D)) return;
 	if (canvas_hidden) return;
+	if (!mouse_event_is_enabled) return;
 	
 	let bbox=l2d_canvas.getBoundingClientRect();
 	let localX=e.clientX-bbox.left;

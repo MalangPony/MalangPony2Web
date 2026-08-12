@@ -1,5 +1,6 @@
 import * as Global from "./global.js";
 import * as Utils from "./utils.js";
+import * as L2D from "./l2d.js";
 
 const image_popup_dom = document.getElementById("image-popup");
 const loading_indicator = document.getElementById("image-popup-loading-indicator");
@@ -33,6 +34,7 @@ function popup_hide(){
 	
 	if (!Global.animated) anim.finish();
 	
+	L2D.mouse_event_enable();
 }
 
 function load_done(){
@@ -74,6 +76,8 @@ export function popup_image(url,title=null,dl_link=null){
 	};
 	
 	if (!Global.animated) anim.finish();
+	
+	L2D.mouse_event_disable();
 }
 
 
