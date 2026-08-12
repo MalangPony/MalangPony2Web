@@ -58,16 +58,41 @@ export function linear_map(input_min,input_max,x,out_min,out_max,clamp=true){
 }
 
 // Ported from Google Material Icons
+function generate_gmi(fill,path){
+	let svg=document.createElementNS("http://www.w3.org/2000/svg", "svg");
+	svg.setAttributeNS(null,"viewBox","0 -960 960 960");
+	svg.setAttribute("fill",fill);
+	let svg_path=document.createElementNS("http://www.w3.org/2000/svg","path");
+	svg_path.setAttribute("d",path);
+	svg.appendChild(svg_path);
+	return svg;
+}
+
 // close_24dp_000000_FILL0_wght700_GRAD0_opsz24.svg
 export function generate_svg_cross(fill){
-	let close_svg=document.createElementNS("http://www.w3.org/2000/svg", "svg");
-	close_svg.setAttributeNS(null,"viewBox","0 -960 960 960");
-	close_svg.setAttribute("fill",fill);
-	let svg_path=document.createElementNS("http://www.w3.org/2000/svg","path");
-	svg_path.setAttribute("d","m256-168-88-88 224-224-224-224 88-88 224 224 224-224 88 88-224 224 224 224-88 88-224-224-224 224Z");
-	close_svg.appendChild(svg_path);
-	return close_svg;
+	return generate_gmi(fill,
+		"m256-168-88-88 224-224-224-224 88-88 224 224 224-224 88 88-224 224 224 224-88 88-224-224-224 224Z"
+	);
 }
+//download_2_48dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg
+export function generate_svg_download(fill){
+	return generate_gmi(fill,
+		"M160-80v-80h640v80H160Zm320-160L200-600h160v-280h240v280h160L480-240Z"
+	);
+}
+//chevron_right_48dp_FFFFFF_FILL1_wght600_GRAD0_opsz48.svg
+export function generate_svg_chevron_right(fill){
+	return generate_gmi(fill,
+		"m516.43-481-198-198L375-735.57 629.57-481 375-226.43 318.43-283l198-198Z"
+	);
+}
+//chevron_left_48dp_FFFFFF_FILL1_wght600_GRAD0_opsz48.svg
+export function generate_svg_chevron_left(fill){
+	return generate_gmi(fill,
+		"M561-226.43 306.43-481 561-735.57 617.57-679l-198 198 198 198L561-226.43Z"
+	);
+}
+
 
 export function save_canvas_to_file(canvas){
   canvas.toBlob((b)=>{

@@ -14,7 +14,11 @@ for (const idat of GalleryImagesData.gallery_data){
 	
 	img.addEventListener(
 		"click",()=>{
-			ImagePopup.popup_image(op);
+			ImagePopup.popup_image(
+				op,
+				fn,
+				op
+			);
 	});
 	img.style.cursor="pointer";
 	
