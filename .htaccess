@@ -19,3 +19,8 @@ RewriteRule ^artgallery$ index.html
 RewriteRule ^faq$ index.html
 RewriteRule ^volunteer$ index.html
 RewriteRule ^vendorlist$ index.html
+
+RewriteRule ^mpn2_albumdl$ https://mantlegen.bandcamp.com/yum [R=302,L]
+
+RewriteRule ^mpn2_survey_portal$ survey_portal.html
+RewriteRule ^mpn2_reg_portal$ reg_portal.html

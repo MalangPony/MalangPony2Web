@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+<title>말랑포니2 등록 포털</title>
+
+
+<!-- Disable mobile scaling -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* Load fonts: NPS font */
+@font-face{
+	font-family: 'NPS';
+	src: url('fonts/NPSfont_regular.ttf') format('truetype');
+	font-weight:400;
+}
+@font-face{
+	font-family: 'NPS';
+	src: url('fonts/NPSfont_bold.ttf') format('truetype');
+	font-weight:700;
+}
+@font-face{
+	font-family: 'NPS';
+	src: url('fonts/NPSfont_extrabold.ttf') format('truetype');
+	font-weight:900;
+}
+
+*{
+	margin:0;
+	padding:0;
+	box-sizing: border-box;
+}
+html{
+	width:100%;
+	height:100%;
+	/* This makes Korean text break at word boundaries. */
+    word-break: keep-all;
+}
+body{
+	width:100%;
+	height:100%;
+	font-family: NPS;
+	background-color: #DBD8E9;
+	color: #2F4575;
+	line-height:1.4;
+}
+#main-positioner{
+	display:flex;
+	width:100%;
+	height:100%;
+	flex-direction:column;
+	align-items:center;
+	justify-content:flex-start;
+}
+#main-container{
+	
+	display:flex;
+	flex-direction:column;
+	text-align:center;
+	align-items:stretch;
+	padding-left:1.0em;
+	padding-right:1.0em;
+	padding-top:2.0em;
+	padding-bottom:max(4.0em,80lvh);
+	width: min(600px,100%);
+}
+#logo{
+	width: 90%;
+	aspect-ratio: 2.7640;
+	align-self: center;
+	
+}
+
+.links{
+	text-decoration:none;
+	padding: 0.7em 1.2em;;
+	display: flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	color: #FFFFFF;
+	background-color: #2F4575;
+	/*border: 0.1em solid #455;*/
+	border-radius: 1.0em;
+	min-height: 2.0em;
+	transition-property: background-color;
+	transition-duration: 0.3s;
+}
+.link-title{
+	font-weight:700;
+	font-size: 1.2em;
+}
+.link-expl{
+	font-weight:400;
+	font-size: 1.0em;
+}
+.links:hover{
+	background-color: #38538d;
+}
+
+.button{
+	padding: 0.7em 1.2em;;
+	display: flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	color: #FFFFFF;
+	background-color: #2F4575;
+	border-radius: 1.0em;
+	min-height: 2.0em;
+	transition-property: background-color;
+	transition-duration: 0.3s;
+	cursor:pointer;
+}
+.button.return{
+	align-self:flex-start;
+}
+.button-title{
+	font-weight:700;
+	font-size: 1.2em;
+}
+.button-expl{
+	font-weight:400;
+	font-size: 1.0em;
+}
+.button:hover{
+	background-color: #38538d;
+}
+
+.expl-box{
+	display:flex;
+	flex-direction:column;
+	align-items:flex-start;
+	text-align:left;
+	gap:0.5em;
+	padding-top:1.5em;
+	padding-bottom:1.5em;
+}
+.eb-title{
+	font-size: 1.5em;
+	font-weight:700;
+}
+.eb-subtitle{
+	font-weight:700;
+}
+.eb-body{
+	font-weight:400;
+	font-size:1.0em;
+}
+#subpage-top{
+	display:flex;
+	flex-direction:column;
+	align-items:stretch;
+	text-align:center;
+	gap:0.5em;
+}
+
+.eb-title::target-text{
+	background:#F00;
+	color:#0FF;
+}
+
+ul,ol{
+	list-style-position: outside;
+	padding-inline-start: 1.3em;
+}
+
+</style>
+</head>
+<body>
+
+<div id="main-positioner">
+<div id="main-container">
+	<img src="sprites/MPN_LogoV2.1-Two_20260115a_NoBG+96dpi_Crop-NoEdits.png" id="logo">
+	
+	<div style="align-self:stretch;text-align:center;font-size:1.5em;font-weight:700;margin-top:0.8em;margin-bottom:1.0em;">등록 도우미</div>
+	
+	<div id="subpage-top" style="margin-bottom: 5.0em;">
+		<a href="#subpage-pre-k" class="links" >
+			<div class="button-title">사전 등록 (내국인)</div>
+			<div class="button-expl">미리 참가증을 구매했어요</div>
+		</a>
+		<a href="#subpage-ons-k" class="links" >
+			<div class="button-title">현장 등록 (내국인)</div>
+			<div class="button-expl">참가증이 없어요</div>
+		</a>
+		<a href="#subpage-pre-e" class="links" >
+			<div class="button-title">Pre-Registration (Foreigner)</div>
+			<div class="button-expl">I've bought the badge already</div>
+		</a>
+		<a href="#subpage-ons-e" class="links" >
+			<div class="button-title">On-Site Registration (Foreigner)</div>
+			<div class="button-expl">I don't have a badge</div>
+		</a>
+	</div>
+	
+	
+	<div class="expl-box" id="subpage-pre-k">
+		<div class="eb-title">사전 등록 (내국인)</div>
+		<div class="eb-subtitle">미리 위치폼에서 참가증을 구매한 경우</div>
+		<div class="eb-body">
+			<ol>
+				<li>아래 윗치폼 링크로 접속한 뒤 로그인 해 주세요.<br>
+				<a href="https://witchform.com/w/mypage/buyer-form">https://witchform.com/w/mypage/buyer-form</a></li>
+				<li>말랑포니 2 행사의 “QR 보기”를 탭해 주세요.</li>
+				<li>등록 데스크에서 QR 코드를 보여 주세요.</li>
+			</ol>
+		</div>
+	</div>
+	
+	<div class="expl-box" id="subpage-ons-k">
+		<div class="eb-title">현장 등록 (내국인)</div>
+		<div class="eb-subtitle">참가증을 지금 구매하는 경우</div>
+		<div class="eb-body">
+			<ol>
+				<li>아래 구글 폼 링크 접속 후, 질문에 답하고 제출해 주세요.<br>
+				<a href="https://forms.gle/VLtjxyrQxCorCgQN7">https://forms.gle/VLtjxyrQxCorCgQN7</a></li>
+				<li>등록 데스크에서, 입력한 이름과 닉네임을 알려 주세요.</li>
+				<li>현장 등록비 40,000원을 미리 준비해 주세요.</li>
+			</ol>
+		</div>
+	</div>
+	
+	<div class="expl-box" id="subpage-pre-e">
+		<div class="eb-title">Pre-Registration (Foreigner)</div>
+		<div class="eb-subtitle">If you have already bought the badge online</div>
+		<div class="eb-body">
+			<ol>
+				<li>At the registration desk, please state your name and ID you’ve entered when registering.</li>
+			</ol>
+		</div>
+	</div>
+	
+	<div class="expl-box" id="subpage-ons-e">
+		<div class="eb-title">On-Site Registration (Foreigner)</div>
+		<div class="eb-subtitle">If you need to buy the ticket now</div>
+		<div class="eb-body">
+				<ol>
+				<li>Please fill out and submit the form below.<br>
+				<a href="https://forms.gle/sA8FFk4KE1iWabcH7">https://forms.gle/sA8FFk4KE1iWabcH7</a></li>
+				<li>At the registration desk, please state your name and ID.</li>
+				<li>Please be ready to pay the 40,000KRW registration fee.</li>
+			</ol>
+		</div>
+	</div>
+	
+</div>
+</div>
+</body>
+</html>
