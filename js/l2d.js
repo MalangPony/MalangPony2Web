@@ -691,6 +691,31 @@ export function mouse_event_disable(){
 	mouse_event_is_enabled=false;
 }
 
+// Check if a click event will be consumed by L2D eventually.
+// Test this on a child element and only consume the event if test fails
+//   to make sure the L2D gets the event.
+export function click_test(e){
+	if (!Config.OPTION_ENABLE_L2D_HANMARI) return false;
+	if (!PerformanceManager.check_feature_enabled(
+		PerformanceManager.Feature.HANMARI_L2D)) return false;
+	if (canvas_hidden) return false;
+	if (!mouse_event_is_enabled) return false;
+	
+	let bbox=l2d_canvas.getBoundingClientRect();
+	let localX=e.clientX-bbox.left;
+	let localY=e.clientY-bbox.top;
+	let w=bbox.width;
+	let h=bbox.height;
+	let relativeX=localX/w;
+	let relativeY=localY/h;
+	// relativeX and relativeY is within 0~1 if mouse is within canvas
+	
+	if ((localX>0) && (localX<w) && (localY>0) && (localY<h)) {
+		let valid_hit=canvas_clicked(relativeX,relativeY);
+		if (valid_hit) return true;
+	}
+	return false;
+}
 function mouse_events_handler(e,was_click){
 	// In case we hit an early return, reset the cursor first.
 	wsd.style.cursor="unset";

@@ -1,5 +1,6 @@
 import * as ImagePopup from "./image_popup.js";
 import * as GalleryImagesData from "../gallery/images.js";
+import * as L2D from "./l2d.js";
 
 let gallery_grid = document.getElementById("memories-gallery-grid");
 
@@ -13,12 +14,10 @@ for (const idat of GalleryImagesData.gallery_data){
 	img.classList.add("gallery-thumbnail");
 	
 	img.addEventListener(
-		"click",()=>{
-			ImagePopup.popup_image(
-				op,
-				fn,
-				op
-			);
+		"click",(e)=>{
+			if (!L2D.click_test(e)){
+				ImagePopup.popup_image(op,fn,op);
+			}
 	});
 	img.style.cursor="pointer";
 	

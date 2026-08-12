@@ -18,7 +18,7 @@ download_btn.appendChild(download_svg);
 
 let anim=null;
 
-function popup_hide(){
+function popup_hide(e){
 	
 	if (anim != null) anim.finish();
 	
@@ -35,6 +35,8 @@ function popup_hide(){
 	if (!Global.animated) anim.finish();
 	
 	L2D.mouse_event_enable();
+	e.stopPropagation();
+	
 }
 
 function load_done(){
