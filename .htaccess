@@ -19,6 +19,7 @@ RewriteRule ^artgallery$ index.html
 RewriteRule ^faq$ index.html
 RewriteRule ^volunteer$ index.html
 RewriteRule ^vendorlist$ index.html
+RewriteRule ^memories$ index.html
 
 RewriteRule ^mpn2_albumdl$ https://mantlegen.bandcamp.com/yum [R=302,L]
 

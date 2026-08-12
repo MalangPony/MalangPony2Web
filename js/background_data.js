@@ -4,6 +4,7 @@ export let page_to_background_id={
 	intro:     "", 
 	
 	news:      "bgd001",
+	memories:      "bgd001",
 	
 	about:     "bgd002",
 	previous:  "bgd002",

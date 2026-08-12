@@ -21,6 +21,7 @@ rewrite_map={
 	"/faq":"/",
 	"/volunteer":"/",
 	"/vendorlist":"/",
+	"/memories":"/",
 	}
 PORT = 8003
 

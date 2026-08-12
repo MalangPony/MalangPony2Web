@@ -24,6 +24,7 @@ import * as Global from "./global.js";
 import * as PerformanceManager from "./perfmanager.js";
 import * as VendorList from "./vendorlist.js";
 import * as ImagePopup from "./image_popup.js";
+import * as Gallery from "./gallery.js";
 
 // DOM
 const body_dom = document.querySelector("body");

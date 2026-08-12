@@ -33,7 +33,7 @@ function load_done(){
 	loading_indicator.style.display="none";
 }
 
-export function popup_image(url){
+export function popup_image(url,title=null,dl_link=null){
 	
 	img.src="";
 	image_popup_dom.style.display="flex";

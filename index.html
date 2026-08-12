@@ -43,6 +43,7 @@ Sorry (again) for the spaghetti.
 <link href="css/faq.css" rel="stylesheet" />
 <link href="css/insidemap.css" rel="stylesheet" />
 <link href="css/vendorlist.css" rel="stylesheet" />
+<link href="css/gallery.css" rel="stylesheet" />
 <link href="css/etc.css" rel="stylesheet" />
 
 <!-- Bare minimum amount of styles to display the load screen -->
@@ -160,17 +161,19 @@ Sorry (again) for the spaghetti.
     <div id="image-popup" class="fullsize" style="display:none;">
       <!-- You can actually click anywhere to close, so this is kinda useless -->
       <!-- BUT I know people will get stuck SOMEHOW if I don't give them a close button -->
-      <div class="image-popup-subcontainer" id="image-popup-close-container">
-        <div id="image-popup-close-button">
-        </div>
-      </div>
+      
       <div class="image-popup-subcontainer" id="image-popup-loading-container">
         <div id="image-popup-loading-indicator">
             <div>이미지 로딩중...</div>
         </div>
       </div>
       <div class="image-popup-subcontainer" id="image-popup-image-container">
-        <img id="image-popup-img">
+        <div id="image-popup-image-bounds">
+          <div class="image-popup-subcontainer" id="image-popup-close-container">
+            <div id="image-popup-close-button"></div>
+          </div>
+          <img id="image-popup-img">
+        </div>
       </div>
     </div>
     
@@ -205,6 +208,13 @@ Sorry (again) for the spaghetti.
         <a class="sb-entry sb-link sb-link-active sb-link-toplevel sb-link-selected sb-category-header" data-pageid="intro">
           <span class="lang-en">Home</span>
           <span class="lang-ko">홈</span>
+        </a>
+        
+        <div class="sb-divider"></div>
+        
+        <a class="sb-entry sb-link sb-link-active sb-link-toplevel sb-category-header" data-pageid="memories">
+          <span class="lang-en">Memories</span>
+          <span class="lang-ko">추억</span>
         </a>
         
         <div class="sb-divider"></div>
@@ -1992,6 +2002,14 @@ Sorry (again) for the spaghetti.
           
           
         </div> <!-- #page-vendorlist -->
+        
+        <div id="page-memories" class="page-content" style="display:none;">
+          <div class="page-title centered">
+            <span class="lang-en">Memories</span>
+            <span class="lang-ko">추억</span>
+          </div>
+          <div id="memories-gallery-grid" class="gallery-grid"></div>
+        </div> <!-- #page-memories -->
         
       </div> <!-- #pages-container -->
       

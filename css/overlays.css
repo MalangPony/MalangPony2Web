@@ -275,9 +275,17 @@
   animation-timing-function: linear;
   animation-name:pulsateanim;
 }
+#image-popup-image-bounds{
+  width: min-content;
+  height: min-content;
+  position:relative;
+  background: #00000080;
+}
 #image-popup-img{
-  max-height: calc(100% - 32px);
-  max-width: calc(100% - 32px);
+  max-height: calc(100svh - 32px);
+  max-width: calc(100vw - 32px);
+  min-height: 30svh;
+  min-width: 30vw;
 }
 
 

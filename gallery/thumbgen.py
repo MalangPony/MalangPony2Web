@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+import os
+import os.path
+import subprocess
+import sys
+import json
+
+DIR_ORIG="MPN2-Gallery-Full"
+DIR_DEST="MPN2-Gallery-Thumbs"
+JS_FILE="images.js"
+
+
+if os.path.exists(DIR_DEST):
+	print("Remove destination dir...")
+	subprocess.run(["rm","-r",DIR_DEST],check=True)
+print("Create destination dir...")
+subprocess.run(["mkdir",DIR_DEST],check=True)
+
+jdat=[]
+images=list(os.listdir(DIR_ORIG))
+images.sort()
+
+for filename in images:
+	purename,ext=os.path.splitext(filename)
+	fp_orig=os.path.join(DIR_ORIG,filename)
+	fp_dest=os.path.join(DIR_DEST,purename+"_THUMB.jpg")
+	
+
+	args=["magick",fp_orig,"-resize","640x480","-quality","80",fp_dest]
+	print(">"+" ".join(args))
+	subprocess.run(args,check=True)
+	
+
+	jdat.append({
+		"filename":filename,
+		"thumbpath":fp_dest,
+		"origpath":fp_orig})
+
+with open(JS_FILE,"w",encoding="utf-8") as f:
+	s=json.dumps(jdat,ensure_ascii=False,indent=2)
+	f.write("export const gallery_data="+s+";\n")
