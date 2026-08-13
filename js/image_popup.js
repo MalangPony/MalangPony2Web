@@ -26,6 +26,8 @@ next_btn.appendChild(next_svg);
 
 let anim=null;
 
+let popup_active = false;
+
 function popup_hide(e){
 	
 	if (anim != null) anim.finish();
@@ -46,7 +48,8 @@ function popup_hide(e){
 	
 	current_image_list=[];
 	current_index=0;
-
+	popup_active=false;
+	
 	e.stopPropagation();
 	
 }
@@ -110,6 +113,7 @@ export function popup_images(image_list,index){
 	img.src="";
 	image_popup_dom.style.display="flex";
 	
+	popup_active=true;
 	
 	current_image_list=image_list;
 	current_index=index;
@@ -135,6 +139,23 @@ export function popup_images(image_list,index){
 image_popup_dom.addEventListener("click",popup_hide);
 img.addEventListener('load',load_done);
 
+export function nextImage(){
+	if (current_image_list){
+		if (current_index<(current_image_list.length-1)) {
+			current_index++;
+			update_index();
+		}
+	}
+}
+export function prevImage(){
+	if (current_image_list){
+		if (current_index>0) {
+			current_index--;
+			update_index();
+		}
+	}
+}
+
 download_btn.addEventListener("click",(e)=>{
 	e.stopPropagation();
 });
@@ -142,20 +163,21 @@ title_display.addEventListener("click",(e)=>{
 	e.stopPropagation();
 });
 prev_btn.addEventListener("click",(e)=>{
-	if (current_image_list){
-		if (current_index>0) {
-			current_index--;
-			update_index();
-		}
-	}
+	prevImage();
 	e.stopPropagation();
 });
 next_btn.addEventListener("click",(e)=>{
-	if (current_image_list){
-		if (current_index<(current_image_list.length-1)) {
-			current_index++;
-			update_index();
-		}
-	}
+	nextImage();
 	e.stopPropagation();
 });
+
+window.addEventListener("keydown",(e)=>{
+	let k = e.key;
+	let c = e.keyCode;
+	//console.log("KD "+k+" / "+c);
+	if (k=="ArrowRight"){
+		nextImage();
+	} else if (k=="ArrowLeft"){
+		prevImage();
+	}
+})
