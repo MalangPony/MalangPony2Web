@@ -98,6 +98,10 @@ a.card-list-entry{
   line-height:1.4;
 }
 
+.gmi-filled.gmi-filled{
+  font-variation-settings: "FILL" 1.0;
+}
+
 /* Responsive Section */
 /* Targeting down to 300px. */
 

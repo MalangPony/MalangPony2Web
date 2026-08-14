@@ -20,6 +20,7 @@
 	width: calc( 100% / var(--gg-columns) - ( var(--gg-gap) * ( var(--gg-columns) - 1 ) / var(--gg-columns) ) - 3px );
 	aspect-ratio: 1.5;
 	border: 1px solid var(--color-text-auto);
+	border-radius: 8px;
 	object-fit:contain;
 	box-sizing: content-box;
 }

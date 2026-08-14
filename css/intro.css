@@ -33,8 +33,7 @@
   justify-content: center;
   align-items: center;
   padding:32px;
-  margin-top:36px;
-  margin-bottom:64px;
+  
   transition-property: transform, margin-bottom, filter;
   transition-duration: 0.5s;
   transition-timing-function: ease-in-out;
