@@ -246,7 +246,7 @@
   inset:0;
   display:flex;
   flex-direction:row;
-  z-index:3;
+  z-index:5;
   pointer-events:none;
 }
 .image-popup-overlay-button{
@@ -263,6 +263,7 @@
 #image-popup-title-container{
   justify-content:center;
   align-items:start;
+  z-index:4;
 }
 #image-popup-title-display{
   padding:12px 20px;

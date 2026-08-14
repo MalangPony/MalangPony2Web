@@ -67,7 +67,8 @@ export function popup_image(url,title=null,dl_link=null){
 	popup_images([{
 		"url":url,
 		"title":title,
-		"dl_link":dl_link
+		"dl_link":dl_link,
+		"rotatable":false
 	}],0);
 }
 
@@ -114,13 +115,8 @@ function update_index(){
 		}
 	}
 	
-	let rotatable = (
-		(idat.title[0]==="D") || 
-		(idat.title[0]==="1") || 
-		(idat.title[0]==="2") || 
-		(idat.title[0]==="3")
-	);
-	if (rotatable){
+	
+	if (idat.rotatable){
 		rotate_btn.style.display="block";
 	}else{
 		rotate_btn.style.display="none";

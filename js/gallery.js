@@ -14,10 +14,18 @@ for (const idat of GalleryImagesData.gallery_data){
 	img.src = tp;
 	img.classList.add("gallery-thumbnail");
 	
+	let rot = (
+		(fn[0]==="D") || 
+		(fn[0]==="1") || 
+		(fn[0]==="2") || 
+		(fn[0]==="3")
+	);
+	
 	images_list.push({
 		"url":op,
 		"title":fn,
-		"dl_link":op
+		"dl_link":op,
+		"rotatable":rot
 	});
 	let idx = images_list.length;
 	
