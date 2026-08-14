@@ -24,6 +24,11 @@ const next_btn = document.getElementById("image-popup-next-button");
 let next_svg=Utils.generate_svg_chevron_right("#FFFFFF");
 next_btn.appendChild(next_svg);
 
+const rotate_btn = document.getElementById("image-popup-rotate-button");
+let rotate_svg=Utils.generate_svg_rotate("#FFFFFF");
+rotate_btn.appendChild(rotate_svg);
+
+
 let anim=null;
 
 let popup_active = false;
@@ -68,6 +73,7 @@ export function popup_image(url,title=null,dl_link=null){
 
 let current_image_list=[];
 let current_index=0;
+let rotated=false;
 function update_index(){
 	let idat=current_image_list[current_index];
 	
@@ -106,6 +112,31 @@ function update_index(){
 		}else{
 			prev_svg.style.opacity=1.0;
 		}
+	}
+	
+	let rotatable = (
+		(idat.title[0]==="D") || 
+		(idat.title[0]==="1") || 
+		(idat.title[0]==="2") || 
+		(idat.title[0]==="3")
+	);
+	if (rotatable){
+		rotate_btn.style.display="block";
+	}else{
+		rotate_btn.style.display="none";
+	}
+	
+	img.style.transform="";
+	rotated=false;
+}
+
+export function rotateImage(){
+	if (rotated){
+		rotated=false;
+		img.style.transform="";
+	}else{
+		rotated=true;
+		img.style.transform="rotate(180deg)";
 	}
 }
 
@@ -156,6 +187,7 @@ export function prevImage(){
 	}
 }
 
+
 download_btn.addEventListener("click",(e)=>{
 	e.stopPropagation();
 });
@@ -168,6 +200,10 @@ prev_btn.addEventListener("click",(e)=>{
 });
 next_btn.addEventListener("click",(e)=>{
 	nextImage();
+	e.stopPropagation();
+});
+rotate_btn.addEventListener("click",(e)=>{
+	rotateImage();
 	e.stopPropagation();
 });
 

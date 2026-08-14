@@ -291,6 +291,10 @@
   justify-content:end;
   align-items:end;
 }
+#image-popup-rotate-container{
+  justify-content:center;
+  align-items:end;
+}
 #image-popup-loading-indicator{
   padding:24px;
   background-color:#00000080;
