@@ -8,7 +8,7 @@ import json
 DIR_ORIG="MPN2-Gallery-Full"
 DIR_DEST="MPN2-Gallery-Thumbs"
 JS_FILE="images.js"
-ZIP_FILE="MPN2-Gallery-All_20260813a.zip"
+ZIP_FILE="MPN2-Gallery-All_20260814a.zip"
 ZIP_DIR=os.path.splitext(ZIP_FILE)[0]
 
 if os.path.exists(ZIP_DIR):
