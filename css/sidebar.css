@@ -404,6 +404,24 @@ body.langmode-ko{
   display:block;
 }
 
+.sidebar-entry-obnoxious:not(.sb-link-selected){
+  /*filter: drop-shadow(0 0 8px #99801c);*/
+  color: #99801c;
+  animation-play-state: running;
+  animation-iteration-count: infinite;
+  animation-name: sb-obnoxious-color;
+  animation-duration: 1.0s;
+  animation-direction: alternate;
+  animation-timing-function: linear;
+}
+@keyframes sb-obnoxious-color{
+  from{
+    color: #99801c;
+  }
+  to{
+    color:var(--color-sidebar-text-normal);
+  }
+}
 
 /* Responsive Section */
 /* Targeting down to 300px. */
