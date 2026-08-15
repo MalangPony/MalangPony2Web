@@ -900,6 +900,11 @@ page_setup_functions["internal"]= function(){
 page_cleanup_functions["internal"]= function(){
 }
 
+page_setup_functions["memories"]= function(){
+  Gallery.populate_gallery();
+}
+page_cleanup_functions["memories"]= function(){
+}
 
 
 let page_transition_in_progress=false;
