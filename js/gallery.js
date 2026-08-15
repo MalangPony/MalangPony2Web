@@ -21,9 +21,9 @@ export function populate_gallery(){
 		
 		let rot = (
 			(fn[0]==="D") || 
-			(fn[0]==="1") || 
-			(fn[0]==="2") || 
-			(fn[0]==="3")
+			(fn==="16+18+22E1.jpg") || 
+			(fn==="24+26+28E1.jpg") || 
+			(fn==="32+36E1.jpg")
 		);
 		
 		images_list.push({

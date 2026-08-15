@@ -8,7 +8,7 @@ import json
 DIR_ORIG="MPN2-Gallery-Full"
 DIR_DEST="MPN2-Gallery-Thumbs"
 JS_FILE="images.js"
-ZIP_FILE="MPN2-Gallery-All_20260815a.zip"
+ZIP_FILE="MPN2-Gallery-All_20260816a.zip"
 ZIP_DIR=os.path.splitext(ZIP_FILE)[0]
 
 if os.path.exists(ZIP_DIR):
@@ -34,7 +34,32 @@ subprocess.run(["mkdir",DIR_DEST],check=True)
 
 jdat=[]
 images=list(os.listdir(DIR_ORIG))
-images.sort(key=lambda x:str({"_":1,"D":3,"S":2}.get(x[0],ord(x[0])))+x)
+img_tosort=[]
+for i in images:
+	if i.startswith("20260801_0849"):
+		img_tosort.append((9,i))
+	elif i.startswith("_JG"):
+		img_tosort.append((10,i))
+	elif i in ("20260801_125100_EXP_J98.jpg","20260801_151728_EXP_J98.jpg","20260801_151731_EXP_J98.jpg","20260801_205854_EXP_J98.jpg"):
+		img_tosort.append((18,i))
+	elif i=="20260801_221054_EXP+Crop_J92.jpg":
+		img_tosort.append((19,i))
+	elif i.startswith("SignBoardProj"):
+		img_tosort.append((20,i))
+	elif i.startswith("DSC"):
+		img_tosort.append((30,i))
+	elif i=="16+18+22E1.jpg":
+		img_tosort.append((31,i))
+	elif i=="24+26+28E1.jpg":
+		img_tosort.append((32,i))
+	elif i=="32+36E1.jpg":
+		img_tosort.append((33,i))
+	else:
+		print("Uncategorized image",i)
+		0/0
+	
+img_tosort.sort()
+images =[i[1] for i in img_tosort]
 
 for filename in images:
 	purename,ext=os.path.splitext(filename)
