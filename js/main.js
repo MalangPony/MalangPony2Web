@@ -902,8 +902,10 @@ page_cleanup_functions["internal"]= function(){
 
 page_setup_functions["memories"]= function(){
   Gallery.populate_gallery();
+  document.getElementById("yt-embed-container-mpn2").innerHTML='<iframe src="https://www.youtube.com/embed/ZDM5c6cAxJc" frameborder="0" class="embed-frame" allowfullscreen></iframe>';
 }
 page_cleanup_functions["memories"]= function(){
+  document.getElementById("yt-embed-container-mpn2").innerHTML='';
 }
 
 
